@@ -1,0 +1,50 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:14
+    container_name: interop_postgres
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: interop_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  hapi:
+    image: hapiproject/hapi:latest
+    container_name: interop_hapi
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  adminer:
+    image: adminer
+    container_name: interop_adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+
+  interop_container:
+    image: python:3.8-slim
+    container_name: interop_container
+    depends_on:
+      - postgres
+    working_dir: /work
+    volumes:
+      - ./:/work
+      - ./reports:/reports
+    # ⚠️ validate_data.py usa 'localhost' como host de DB.
+    # Para ejecutarlo dentro del contenedor, reemplazamos 'localhost' por 'postgres' on-the-fly.
+    command: >
+      bash -lc "
+      pip install --upgrade pip &&
+      pip install --no-cache-dir psycopg2-binary pandas matplotlib dbt-postgres &&
+      sed -i 's/\"host\": \"localhost\"/\"host\": \"postgres\"/' tests/validate_data.py &&
+      python tests/validate_data.py &&
+      tail -f /dev/null
+      "
+

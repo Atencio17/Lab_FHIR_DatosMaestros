@@ -1,0 +1,23 @@
+{
+  "resourceType": "Practitioner",
+  "id": "1",  
+  "identifier": [
+    {
+      "system": "http://example.org/practitioner-id",
+      "value": "1"
+    }
+  ],
+  "name": [
+    {
+      "use": "official",
+      "text": "Dr. Luis Pineda"  
+    }
+  ],
+  "qualification": [
+    {
+      "code": {
+        "text": "Emergency Medicine" 
+      }
+    }
+  ]
+}

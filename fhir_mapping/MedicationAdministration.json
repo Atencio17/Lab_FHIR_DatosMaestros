@@ -1,0 +1,42 @@
+{
+  "resourceType": "MedicationAdministration",
+  "id": "1",  
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/1"
+  },
+  "encounter": {
+    "reference": "Encounter/2"
+  },
+  "medicationCodeableConcept": {
+    "text": "Lisinopril 10 mg" 
+  },
+  "dosage": {
+    "route": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "26643006",  
+          "display": "Oral route"
+        }
+      ]
+    },
+    "dose": {
+      "value": 10,
+      "unit": "mg",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg"
+    },
+    "text": "10 mg every 24 hours for 30 days"  
+  },
+  "performer": [
+    {
+      "actor": {
+        "reference": "Practitioner/4"  
+      }
+    }
+  ],
+  "effectivePeriod": {
+    "start": "2025-10-01T08:45:00Z"
+  }
+}

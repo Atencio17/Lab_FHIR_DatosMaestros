@@ -1,0 +1,31 @@
+{
+  "resourceType": "Patient",
+  "id": "1001001001", 
+  "identifier": [
+    {
+      "system": "http://example.org/patient-ids",
+      "value": "1001001001"
+    }
+  ],
+  "name": [
+    {
+      "use": "official",
+      "text": "Jaider Reyes Herazo" 
+    }
+  ],
+  "gender": "male", 
+  "birthDate": "1990-05-12",  
+  "address": [
+    {
+      "country": "CO",  
+      "city": "Sincelejo",  
+      "district": "Urbana"  
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/patient-disability",
+      "valueString": "None"  
+    }
+  ]
+}
